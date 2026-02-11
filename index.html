@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Für Dich ❤️</title>
+<style>
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  background: linear-gradient(135deg,#ff758c,#ff7eb3);
+  color: white;
+  text-align: center;
+}
+
+header {
+  padding: 60px 20px;
+}
+
+h1 {
+  font-size: 3em;
+  margin-bottom: 10px;
+}
+
+.container {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  padding: 30px;
+}
+
+.card {
+  width: 250px;
+  height: 250px;
+  background: white;
+  color: black;
+  border-radius: 20px;
+  overflow: hidden;
+  cursor: pointer;
+  transition: 0.3s;
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+.card:hover {
+  transform: scale(1.05);
+}
+
+.card img {
+  width: 100%;
+  height: 70%;
+  object-fit: cover;
+}
+
+.card p {
+  padding: 10px;
+  font-weight: bold;
+}
+
+.modal {
+  display: none;
+  position: fixed;
+  top:0;
+  left:0;
+  width: 100%;
+  height: 100%;
+  background: rgba(0,0,0,0.8);
+  justify-content: center;
+  align-items: center;
+}
+
+.modal-content {
+  background: white;
+  color: black;
+  padding: 30px;
+  border-radius: 15px;
+  max-width: 400px;
+}
+
+.modal-content img {
+  width: 100%;
+  border-radius: 15px;
+  margin-bottom: 15px;
+}
+
+button {
+  padding: 10px 20px;
+  border: none;
+  background: #ff4d6d;
+  color: white;
+  border-radius: 10px;
+  cursor: pointer;
+  margin-top: 15px;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Alles Gute zum Valentinstag ❤️</h1>
+<p>Für den schönsten Menschen in meinem Leben</p>
+</header>
+
+<div class="container">
+
+<!-- Unsere Erinnerungen Karte -->
+<div class="card" onclick="openModal('msg1')">
+  <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=300&q=80" alt="Unsere Erinnerungen">
+  <p>Unsere Erinnerungen</p>
+</div>
+
+<!-- Warum ich dich liebe Karte -->
+<div class="card" onclick="openModal('msg2')">
+  <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=300&q=80" alt="Warum ich dich liebe">
+  <p>Warum ich dich liebe</p>
+</div>
+
+<!-- Unsere Zukunft Karte -->
+<div class="card" onclick="openModal('msg3')">
+  <img src="https://images.unsplash.com/photo-1518609878373-06d740f60d8b?auto=format&fit=crop&w=300&q=80" alt="Unsere Zukunft">
+  <p>Unsere Zukunft</p>
+</div>
+
+</div>
+
+<!-- Modal Popup -->
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <img id="modalImage" src="" alt="Popup Bild">
+    <p id="modalText"></p>
+    <button onclick="closeModal()">Schließen ❤️</button>
+  </div>
+</div>
+
+<script>
+// Inhalt für jede Karte: Text + Bild
+const modalContent = {
+  msg1: {
+    text: "Jeder Moment mit dir ist mein Lieblingsmoment ❤️",
+    img: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=400&q=80"
+  },
+  msg2: {
+    text: "Dein Lächeln, deine Art und dein Herz machen mich glücklich.",
+    img: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80"
+  },
+  msg3: {
+    text: "Ich freue mich auf alles, was noch mit dir kommt 💕",
+    img: "https://images.unsplash.com/photo-1518609878373-06d740f60d8b?auto=format&fit=crop&w=400&q=80"
+  }
+};
+
+// Modal öffnen
+function openModal(key){
+  document.getElementById("modalText").innerText = modalContent[key].text;
+  document.getElementById("modalImage").src = modalContent[key].img;
+  document.getElementById("modal").style.display = "flex";
+}
+
+// Modal schließen
+function closeModal(){
+  document.getElementById("modal").style.display = "none";
+}
+</script>
+
+</body>
+</html>
